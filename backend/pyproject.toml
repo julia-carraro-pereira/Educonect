@@ -10,7 +10,6 @@ dependencies = [
     "SQLAlchemy==2.0.44",
     "python-dotenv==1.2.1",
     "psycopg[binary]==3.3.9",
-    "psycopg2>=2.9.13",
 ]
 
 [tool.uv]
