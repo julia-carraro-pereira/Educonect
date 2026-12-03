@@ -97,7 +97,7 @@ O `uv` cria e gerencia o ambiente virtual local do backend. As dependências fic
 Edite `.env` e configure a URL do banco:
 
 ```text
-DATABASE_URL=postgresql+psycopg://educonnect:change-me@localhost:5432/educonnect
+DATABASE_URL=postgresql+psycopg2://educonnect:change-me@localhost:5432/educonnect
 SECRET_KEY=uma-chave-aleatoria-longa
 CORS_ORIGINS=http://localhost:3000
 ```
