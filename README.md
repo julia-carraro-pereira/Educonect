@@ -9,7 +9,7 @@ O EduConnect é um sistema web de gestão acadêmica e administrativa para insti
 - Python
 - Flask
 - SQLAlchemy 2.x
-- MySQL
+- PostgreSQL
 - Flask-CORS
 
 ### Frontend
@@ -30,7 +30,7 @@ O EduConnect é um sistema web de gestão acadêmica e administrativa para insti
 - uv
 - Node.js 20 ou superior
 - npm
-- MySQL 8 ou superior
+- PostgreSQL 14 ou superior
 - Git
 
 ## Estrutura
@@ -71,15 +71,13 @@ cd educonnect
 
 Substitua `SEU_USUARIO` pelo nome do usuário ou organização no GitHub.
 
-## Configurar o MySQL
+## Configurar o PostgreSQL
 
-Crie o banco e um usuário de acesso local:
+Crie um usuário e o banco de dados no PostgreSQL:
 
 ```sql
-CREATE DATABASE educonnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'educonnect'@'localhost' IDENTIFIED BY 'change-me';
-GRANT ALL PRIVILEGES ON educonnect.* TO 'educonnect'@'localhost';
-FLUSH PRIVILEGES;
+CREATE USER educonnect WITH PASSWORD 'change-me';
+CREATE DATABASE educonnect OWNER educonnect;
 ```
 
 Troque `change-me` por uma senha segura antes de utilizar o ambiente real.
@@ -99,7 +97,7 @@ O `uv` cria e gerencia o ambiente virtual local do backend. As dependências fic
 Edite `.env` e configure a URL do banco:
 
 ```text
-DATABASE_URL=mysql+pymysql://educonnect:change-me@localhost:3306/educonnect
+DATABASE_URL=postgresql+psycopg://educonnect:change-me@localhost:5432/educonnect
 SECRET_KEY=uma-chave-aleatoria-longa
 CORS_ORIGINS=http://localhost:3000
 ```

@@ -108,7 +108,7 @@ class Disciplina(db.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     nome: Mapped[str] = mapped_column(String(120))
-    descricao: Mapped[Optional[str]] = mapped_column(nullable=True)
+    descricao: Mapped[Optional[str]] = mapped_column(String(200),nullable=True)
     carga_horaria: Mapped[int] = mapped_column()
     status: Mapped[str] = mapped_column(String(20), default="ativo")
 
@@ -202,7 +202,7 @@ class Avaliacao(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     turma_disciplina_id: Mapped[int] = mapped_column(ForeignKey("turma_disciplinas.id"))
     titulo: Mapped[str] = mapped_column(String(120))
-    descricao: Mapped[Optional[str]] = mapped_column(nullable=True)
+    descricao: Mapped[Optional[str]] = mapped_column(String(200),nullable=True)
     data_avaliacao: Mapped[date] = mapped_column()
     valor_maximo: Mapped[float] = mapped_column(Numeric(5, 2))
 
@@ -235,7 +235,7 @@ class Nota(db.Model):
     avaliacao_id: Mapped[int] = mapped_column(ForeignKey("avaliacoes.id"))
     aluno_id: Mapped[int] = mapped_column(ForeignKey("alunos.id"))
     valor_obtido: Mapped[float] = mapped_column(Numeric(5, 2))
-    observacao: Mapped[Optional[str]] = mapped_column(nullable=True)
+    observacao: Mapped[Optional[str]] = mapped_column(String(200),nullable=True)
 
     avaliacao: Mapped["Avaliacao"] = relationship(back_populates="notas")
     aluno: Mapped["Aluno"] = relationship(back_populates="notas")
@@ -257,7 +257,7 @@ class Aula(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     turma_disciplina_id: Mapped[int] = mapped_column(ForeignKey("turma_disciplinas.id"))
     data: Mapped[date] = mapped_column()
-    conteudo: Mapped[Optional[str]] = mapped_column(nullable=True)
+    conteudo: Mapped[Optional[str]] = mapped_column(String(200),nullable=True)
     quantidade_aulas: Mapped[int] = mapped_column()
 
     turma_disciplina: Mapped["TurmaDisciplina"] = relationship(back_populates="aulas")
