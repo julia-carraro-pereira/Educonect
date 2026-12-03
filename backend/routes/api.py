@@ -180,6 +180,7 @@ api = Blueprint("api", __name__)
 
 
 @api.get("/api/health")
+@api.get("/")
 def health():
     return jsonify({"status": "ok"})
 

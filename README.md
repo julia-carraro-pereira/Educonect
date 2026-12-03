@@ -109,7 +109,7 @@ O backend cria as tabelas automaticamente na inicialização e ficará disponív
 Verificação rápida:
 
 ```text
-GET http://localhost:5000/api/health
+GET http://localhost:5000/
 ```
 
 ## Configurar o frontend
@@ -145,6 +145,7 @@ As senhas são armazenadas com hash seguro e nunca em texto puro. A sessão é r
 
 ## Principais endpoints
 
+- `GET /`
 - `GET /api/health`
 - `POST /api/auth/bootstrap`
 - `POST /api/auth/login`
@@ -168,7 +169,7 @@ Backend:
 
 ```powershell
 cd backend
-uv run python -c "from app import app; c=app.test_client(); print(c.get('/api/health').status_code)"
+uv run python -c "from app import app; c=app.test_client(); print(c.get('/').status_code, c.get('/api/health').status_code)"
 ```
 
 Frontend:
