@@ -189,3 +189,7 @@ python seed_demo.py
 ```
 
 O script adiciona dados em alunos, professores, turmas, disciplinas, períodos letivos, matrículas, turma-disciplinas, avaliações, aulas, notas e frequência.
+## Como realizar o login
+Usuário: thecarraro
+email: manuelacarraropereira
+senha: thecarraro
